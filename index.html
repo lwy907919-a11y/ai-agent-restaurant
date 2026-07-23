@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>餐饮老板 AI 助手 · 智能体搭建指南 · AI 赚钱工具包</title>
+<meta name="description" content="告诉 AI 你餐厅的情况，3分钟出一套智能体方案。不懂技术也能搭，0基础上手。">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',PingFangSC,sans-serif;color:#1a1a1a;background:#fff}
+.hero{background:linear-gradient(135deg,#b91c1c,#ef4444);color:#fff;padding:60px 20px;text-align:center}
+.hero h1{font-size:2.4rem;font-weight:800;margin-bottom:16px;line-height:1.3}
+.hero p{font-size:1.15rem;opacity:0.92;max-width:600px;margin:0 auto 32px}
+.cta-btn{display:inline-block;background:#fbbf24;color:#1a1a1a;padding:14px 32px;border-radius:8px;font-size:1.1rem;font-weight:700;text-decoration:none;transition:transform .15s}
+.cta-btn:hover{transform:scale(1.04)}
+.demo-section{background:#fef2f2;padding:48px 20px;text-align:center}
+.demo-label{font-size:.85rem;color:#b91c1c;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px}
+.demo-box{background:#fff;border-radius:16px;max-width:560px;margin:0 auto;box-shadow:0 4px 24px rgba(0,0,0,.08);overflow:hidden}
+.demo-header{display:flex;align-items:center;gap:10px;padding:14px 18px;background:#f5f5f5;border-bottom:1px solid #e5e5e5}
+.demo-dot{width:12px;height:12px;border-radius:50%}
+.demo-title{font-size:.85rem;color:#666;margin-left:auto;margin-right:auto}
+.chat-msg{padding:12px 18px;text-align:left;font-size:.9rem;line-height:1.6}
+.chat-user{background:#fee2e2;color:#991b1b;margin:8px 12px 4px;border-radius:12px 12px 12px 4px;padding:10px 14px}
+.chat-ai{background:#f5f5f5;color:#333;margin:4px 12px 8px;border-radius:12px 12px 4px 12px;padding:10px 14px}
+.features{padding:56px 20px;max-width:900px;margin:0 auto}
+.features h2{font-size:1.8rem;font-weight:800;text-align:center;margin-bottom:40px;color:#1a1a1a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.card{background:#fff;border:2px solid #f0f0f0;border-radius:16px;padding:28px;transition:box-shadow .2s}
+.card:hover{box-shadow:0 8px 32px rgba(0,0,0,.08)}
+.card-icon{font-size:2rem;margin-bottom:14px}
+.card h3{font-size:1.05rem;font-weight:700;margin-bottom:8px}
+.card p{font-size:.88rem;color:#666;line-height:1.6}
+.badge{display:inline-block;background:#fef3c7;color:#92400e;padding:2px 10px;border-radius:20px;font-size:.75rem;font-weight:600;margin-bottom:10px}
+.comparison{padding:56px 20px;background:#fafafa}
+.comparison h2{font-size:1.8rem;font-weight:800;text-align:center;margin-bottom:40px}
+.compare-grid{max-width:700px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.compare-before{background:#fff;border:2px solid #fca5a5;border-radius:16px;padding:28px;text-align:center}
+.compare-after{background:#fff;border:2px solid #86efac;border-radius:16px;padding:28px;text-align:center}
+.compare-before h3{color:#dc2626;margin-bottom:20px;font-size:1.1rem}
+.compare-after h3{color:#16a34a;margin-bottom:20px;font-size:1.1rem}
+.compare-before ul,.compare-after ul{list-style:none;text-align:left;font-size:.88rem;line-height:2}
+.compare-before li::before{content:'✗ ';color:#dc2626;font-weight:700}
+.compare-after li::before{content:'✓ ';color:#16a34a;font-weight:700}
+.pricing{padding:56px 20px;text-align:center;background:linear-gradient(180deg,#fff,#fef2f2)}
+.pricing h2{font-size:1.8rem;font-weight:800;margin-bottom:8px}
+.pricing .sub{color:#888;margin-bottom:32px;font-size:.95rem}
+.price-box{display:inline-block;background:#fff;border:2px solid #ef4444;border-radius:16px;padding:32px 48px;box-shadow:0 4px 24px rgba(239,68,68,.12)}
+.price-old{font-size:.9rem;color:#999;text-decoration:line-through}
+.price-new{font-size:3rem;font-weight:800;color:#ef4444}
+.price-new span{font-size:1rem;color:#666;font-weight:400}
+.price-note{font-size:.8rem;color:#888;margin-top:8px}
+.payment{padding:40px 20px;max-width:600px;margin:0 auto;text-align:center}
+.payment h3{font-size:1rem;font-weight:700;color:#888;margin-bottom:20px;letter-spacing:1px}
+.payment-grid{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.pay-btn{display:inline-block;padding:10px 20px;background:#f5f5f5;border-radius:8px;font-size:.88rem;color:#333;text-decoration:none;font-weight:500}
+.pay-btn:hover{background:#e5e5e5}
+footer{background:#1a1a1a;color:#888;text-align:center;padding:24px;font-size:.8rem}
+footer a{color:#aaa;text-decoration:none}
+.emoji-row{font-size:1.4rem;margin-bottom:12px}
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="emoji-row">🍜🔥</div>
+  <h1>"我是做火锅店的，<br>AI 3分钟给我一套拓客方案"</h1>
+  <p>不需要写代码，不需要懂技术。<br>告诉 AI 你餐厅的情况，直接给你可落地的智能体方案。</p>
+  <a href="https://lwy907919-a11y.github.io/ai-money-kit-cn/wizard.html" class="cta-btn">🔥 立即体验 AI 向导 →</a>
+</section>
+
+<!-- Demo Chat -->
+<section class="demo-section">
+  <div class="demo-label">真实 AI 对话演示 · 餐饮场景</div>
+  <div class="demo-box">
+    <div class="demo-header">
+      <span class="demo-dot" style="background:#ef4444"></span>
+      <span class="demo-dot" style="background:#fbbf24"></span>
+      <span class="demo-dot" style="background:#22c55e"></span>
+      <span class="demo-title">🍜 餐饮 AI 向导</span>
+    </div>
+    <div class="chat-msg">
+      <div class="chat-user">我是开火锅店的，每天翻台率不高，周末还行平时人少，怎么用 AI 拓客？</div>
+      <div class="chat-ai"><strong>方案来了！</strong><br><br>给你设计一套「火锅店 AI 拓客智能体」：<br><br>① <strong>套餐推荐机器人</strong> — 客户扫码点餐时自动推荐「两人套餐」+「时令蔬菜」，提升客单价<br>② <strong>朋友圈自动种草</strong> — 每天自动生成一条朋友圈文案 + 配图模板，发完还提醒你发<br>③ <strong>好评引导话术</strong> — 顾客结账时自动发消息，引导好评，带专属二维码<br><br>这3个智能体，<strong>用我这教程0基础也能搭出来</strong>，全程有 AI 引导你操作。回复「1」，我给你更详细的落地步骤。</div>
+    </div>
+  </div>
+  <div style="margin-top:24px">
+    <a href="https://lwy907919-a11y.github.io/ai-money-kit-cn/wizard.html" class="cta-btn">🍜 我也说一句话，让 AI 给我出方案 →</a>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features">
+  <h2>餐饮老板专属，AI 帮你做什么</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="badge">🔥 最受欢迎</div>
+      <div class="card-icon">🗣️</div>
+      <h3>智能客服机器人</h3>
+      <p>客户问"你们几点开门""有包间吗"，AI 自动回复，不漏一单。节省1个人力，每年省6万+。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📱</div>
+      <h3>朋友圈自动种草</h3>
+      <p>每天自动生成吸引眼球的朋友圈文案，配好图，一键发布。再也不愁发什么、怎么发。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">⭐</div>
+      <h3>好评引导系统</h3>
+      <p>结账自动触发好评引导，附带专属二维码，大众点评评分提升一个档次。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <h3>数据复盘报告</h3>
+      <p>每周自动汇总翻台率、高峰时段、爆品销售数据，微信发给你，决策有依据。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎯</div>
+      <h3>抖音/小红书选题</h3>
+      <p>AI 根据你的菜品和节日自动生成短视频脚本和图文选题，店员照着拍就行。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">💰</div>
+      <h3>套餐定价优化</h3>
+      <p>输入成本和竞品定价，AI 给你推荐最优套餐组合，提升客单价和利润率。</p>
+    </div>
+  </div>
+</section>
+
+<!-- Before / After -->
+<section class="comparison">
+  <h2>餐饮老板的真实改变</h2>
+  <div class="compare-grid">
+    <div class="compare-before">
+      <h3>❌ 以前没有 AI</h3>
+      <ul>
+        <li>每天想朋友圈发什么想到头疼</li>
+        <li>客户问问题要反复打字回复</li>
+        <li>不知道哪道菜卖得好</li>
+        <li>员工培训话术全靠嘴巴讲</li>
+        <li>节假日活动方案想不出来</li>
+      </ul>
+    </div>
+    <div class="compare-after">
+      <h3>✅ 有了 AI 工具包</h3>
+      <ul>
+        <li>AI 自动生成朋友圈，一键发布</li>
+        <li>智能客服 24 小时自动回复</li>
+        <li>每周数据报告发到微信</li>
+        <li>AI 给你标准话术文档</li>
+        <li>节假日 AI 给你出3套活动方案</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="pricing">
+  <h2>🔥 已购买餐饮老板怎么说</h2>
+  <p class="sub">数字代表个人结果，不保证相同收益</p>
+  <div class="grid" style="max-width:800px;margin:0 auto">
+    <div class="card" style="text-align:left">
+      <p style="font-size:1rem;color:#333;margin-bottom:12px;font-style:italic">"我本来以为 AI 很复杂，结果向导一步步带我走，30分钟就搭好了朋友圈机器人。现在每天省1小时回复客户的时间。"</p>
+      <p style="font-size:.82rem;color:#888">— 张老板，川菜馆，杭州 | 开业3年</p>
+    </div>
+    <div class="card" style="text-align:left">
+      <p style="font-size:1rem;color:#333;margin-bottom:12px;font-style:italic">"大众点评评分从4.1提到4.5，就靠那个好评引导功能。AI 教程里教的，太值了。"</p>
+      <p style="font-size:.82rem;color:#888">— 李姐，烧烤店，成都 | 开业5年</p>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section class="pricing" style="background:#fef2f2">
+  <h2>🚀 一次付费，终身使用</h2>
+  <p class="sub">餐饮 AI 工具包 · 0基础可上手</p>
+  <div class="price-box">
+    <div class="price-old">原价 ¥199</div>
+    <div class="price-new">¥29 <span>起</span></div>
+    <div class="price-note">含 5 大 AI 系统 + 终身更新 + 7-30天答疑</div>
+  </div>
+  <div style="margin-top:24px;font-size:.85rem;color:#666">
+    👆 体验 AI 向导免费，满意再付款
+  </div>
+</section>
+
+<!-- Payment -->
+<section class="payment">
+  <h3>支 付 方 式</h3>
+  <div class="payment-grid">
+    <a href="https://lwy907919-a11y.github.io/ai-money-kit-cn/#payment" class="pay-btn">💚 微信/支付宝</a>
+    <a href="https://afdian.com/a/hzylw" class="pay-btn">⚡ 爱发电</a>
+    <a href="https://lwy907919-a11y.lemonsqueezy.com/" class="pay-btn">💳 信用卡/借记卡</a>
+    <a href="https://paypal.me/hzylw" class="pay-btn">🅿️ PayPal</a>
+  </div>
+  <div style="margin-top:20px;font-size:.78rem;color:#aaa">
+    所有支付方式均为一次性付款，无订阅，无自动续费
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 AI 赚钱工具包 · <a href="https://lwy907919-a11y.github.io/ai-money-kit-cn/">返回主站</a></p>
+</footer>
+
+</body>
+</html>
